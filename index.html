@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة أداء فريق بصمة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #ffffff;
+    --surface:   #f8fafc;
+    --card:      #f1f5f9;
+    --border:    rgba(0, 100, 150, 0.12);
+    --blue:      #0077b6;
+    --blue-soft: #48CAE4;
+    --gold:      #E8874A;
+    --gold-soft: #FFD166;
+    --green:     #1a8a4a;
+    --green-soft:#06D6A0;
+    --red:       #c0392b;
+    --text:      #1a2933;
+    --muted:     #64748b;
+    --radius:    16px;
+    --shadow:    0 4px 20px rgba(0,0,0,0.06);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    min-height: 100vh;
+    direction: rtl;
+  }
+
+  /* ─── Header ─── */
+  header {
+    background: linear-gradient(135deg, #0a1a2f 0%, #1a365d 60%, #0a1a2f 100%);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 28px 40px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content:'';
+    position:absolute;
+    top:-80px; left:-80px;
+    width:300px; height:300px;
+    background: radial-gradient(circle, rgba(0,180,216,0.10) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  header::after {
+    content:'';
+    position:absolute;
+    bottom:-60px; right:-60px;
+    width:250px; height:250px;
+    background: radial-gradient(circle, rgba(244,162,97,0.08) 0%, transparent 70%);
+    pointer-events:none;
+  }
+
+  .header-brand { display:flex; align-items:center; gap:16px; }
+  .brand-icon {
+    width:52px; height:52px;
+    background: linear-gradient(135deg, #00B4D8, #0077b6);
+    border-radius:14px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:22px;
+    box-shadow: 0 4px 20px rgba(0,180,216,0.3);
+  }
+  .brand-text h1 {
+    font-family:'Cairo',sans-serif;
+    font-size:22px; font-weight:900;
+    letter-spacing:0.3px;
+    color:#fff;
+  }
+  .brand-text p {
+    font-size:12px; color:rgba(255,255,255,0.6); margin-top:2px;
+  }
+
+  .header-meta {
+    display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:flex-end;
+  }
+  .period-badge {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.8);
+    padding:6px 14px; border-radius:20px;
+    font-size:12px; font-weight:600;
+    cursor:pointer; transition:all .2s;
+  }
+  .period-badge:hover, .period-badge.active {
+    background: #00B4D8;
+    color:#fff;
+    box-shadow: 0 2px 12px rgba(0,180,216,0.4);
+    border-color: #00B4D8;
+  }
+
+  /* ─── Main layout ─── */
+  main {
+    padding: 32px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-family:'Cairo',sans-serif;
+    font-size:13px; font-weight:700;
+    color:var(--muted);
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    margin-bottom:18px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .section-title::after {
+    content:'';
+    flex:1; height:1px;
+    background: var(--border);
+  }
+
+  /* ─── Top summary cards ─── */
+  .summary-grid {
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap:16px;
+    margin-bottom:32px;
+  }
+  .sum-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius:var(--radius);
+    padding:22px 20px;
+    position:relative;
+    overflow:hidden;
+    transition: transform .25s, box-shadow .25s;
+    box-shadow: var(--shadow);
+  }
+  .sum-card:hover {
+    transform:translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  }
+  .sum-card::before {
+    content:'';
+    position:absolute;
+    top:0; right:0;
+    width:90px; height:90px;
+    border-radius:50%;
+    opacity:.06;
+    transform:translate(30px,-30px);
+  }
+  .sum-card.blue::before  { background:var(--blue); }
+  .sum-card.gold::before  { background:var(--gold); }
+  .sum-card.green::before { background:var(--green); }
+  .sum-card.red::before   { background:var(--red); }
+
+  .sum-icon {
+    font-size:26px; margin-bottom:10px;
+  }
+  .sum-value {
+    font-family:'Cairo',sans-serif;
+    font-size:34px; font-weight:900;
+    line-height:1;
+  }
+  .sum-card.blue  .sum-value { color:var(--blue); }
+  .sum-card.gold  .sum-value { color:var(--gold); }
+  .sum-card.green .sum-value { color:var(--green); }
+  .sum-card.red   .sum-value { color:#0077b6; }
+
+  .sum-label {
+    font-size:12px; color:var(--muted); margin-top:6px;
+  }
+  .sum-trend {
+    font-size:11px; margin-top:8px;
+    display:flex; align-items:center; gap:4px;
+  }
+  .trend-up   { color:var(--green); }
+  .trend-down { color:var(--red); }
+
+  /* ─── KPI circle grid ─── */
+  .kpi-section { margin-bottom:32px; }
+  .kpi-tabs {
+    display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap;
+  }
+  .kpi-tab {
+    padding:6px 16px; border-radius:20px;
+    font-size:12px; font-weight:600;
+    cursor:pointer; transition:all .2s;
+    background:transparent;
+    border:1px solid var(--border);
+    color:var(--muted);
+  }
+  .kpi-tab.active {
+    background:rgba(0,119,182,0.08);
+    border-color:var(--blue);
+    color:var(--blue);
+  }
+
+  .kpi-grid {
+    display:grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap:14px;
+  }
+  .kpi-card {
+    background: var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:20px 14px 16px;
+    text-align:center;
+    transition: transform .25s, box-shadow .25s;
+    box-shadow: var(--shadow);
+  }
+  .kpi-card:hover {
+    transform:translateY(-3px);
+    box-shadow:0 6px 24px rgba(0,0,0,0.08);
+  }
+
+  /* SVG ring */
+  .ring-wrap {
+    position:relative;
+    width:90px; height:90px;
+    margin:0 auto 12px;
+  }
+  .ring-wrap svg { width:100%; height:100%; transform:rotate(-90deg); }
+  .ring-bg   { fill:none; stroke:rgba(0,0,0,0.06); stroke-width:8; }
+  .ring-fill { fill:none; stroke-width:8; stroke-linecap:round;
+               stroke-dasharray:220; stroke-dashoffset:220;
+               transition: stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1); }
+  .ring-fill.blue  { stroke:url(#gradBlue); }
+  .ring-fill.gold  { stroke:url(#gradGold); }
+  .ring-fill.green { stroke:url(#gradGreen); }
+  .ring-fill.red   { stroke:#60A5FA; }
+
+  .ring-center {
+    position:absolute; inset:0;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+  }
+  .ring-pct {
+    font-family:'Cairo',sans-serif;
+    font-size:18px; font-weight:900;
+    line-height:1;
+  }
+  .ring-sub { font-size:9px; color:var(--muted); margin-top:1px; }
+
+  .kpi-name {
+    font-size:11px; color:var(--muted); line-height:1.4;
+    min-height:30px; display:flex; align-items:center; justify-content:center;
+  }
+  .kpi-nums {
+    margin-top:8px;
+    display:flex; justify-content:space-between;
+    font-size:11px;
+  }
+  .kpi-actual { font-weight:700; color:var(--text); }
+  .kpi-target { color:var(--muted); }
+
+  /* ─── Mid section: Finance + Risks ─── */
+  .mid-grid {
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    gap:20px;
+    margin-bottom:32px;
+  }
+
+  .panel {
+    background: var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:22px 20px;
+    box-shadow: var(--shadow);
+  }
+  .panel-title {
+    font-family:'Cairo',sans-serif;
+    font-size:14px; font-weight:700;
+    color:var(--text);
+    margin-bottom:18px;
+    display:flex; align-items:center; gap:8px;
+  }
+
+  /* Finance bars */
+  .finance-row { margin-bottom:14px; }
+  .fin-header {
+    display:flex; justify-content:space-between;
+    font-size:12px; margin-bottom:6px;
+  }
+  .fin-name  { color:var(--text); }
+  .fin-vals  { color:var(--muted); }
+  .fin-bar-bg {
+    height:8px; background:rgba(0,0,0,0.06);
+    border-radius:4px; overflow:hidden;
+  }
+  .fin-bar-fill {
+    height:100%; border-radius:4px;
+    transition:width 1.2s cubic-bezier(.4,0,.2,1);
+    width:0;
+  }
+  .fin-bar-fill.over  { background:linear-gradient(90deg,var(--red),#e74c3c); }
+  .fin-bar-fill.under { background:linear-gradient(90deg,var(--green),#27ae60); }
+  .fin-bar-fill.even  { background:linear-gradient(90deg,var(--blue),var(--blue-soft)); }
+
+  .fin-deviation {
+    font-size:10px; margin-top:3px;
+    text-align:left;
+  }
+  .fin-deviation.over  { color:var(--red); }
+  .fin-deviation.under { color:var(--green); }
+  .fin-deviation.even  { color:var(--muted); }
+
+  /* Risk pills */
+  .risk-item {
+    background:rgba(0,0,0,0.02);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:12px 14px;
+    margin-bottom:10px;
+    display:flex; align-items:flex-start; gap:10px;
+  }
+  .risk-level {
+    flex-shrink:0;
+    padding:2px 8px;
+    border-radius:10px;
+    font-size:10px; font-weight:700;
+    margin-top:2px;
+  }
+  .risk-high   { background:rgba(192,57,43,.12);  color:var(--red); }
+  .risk-mid    { background:rgba(232,135,74,.12);  color:var(--gold); }
+  .risk-low    { background:rgba(26,138,74,.12);  color:var(--green); }
+  .risk-text   { font-size:12px; color:var(--text); line-height:1.5; }
+  .risk-action { font-size:11px; color:var(--muted); margin-top:3px; }
+
+  /* ─── Activities table ─── */
+  .table-section { margin-bottom:32px; }
+  .act-table { width:100%; border-collapse:collapse; }
+  .act-table th {
+    background:rgba(0,119,182,0.05);
+    padding:10px 14px;
+    font-size:11px; color:var(--muted);
+    font-weight:600; text-align:right;
+    border-bottom:1px solid var(--border);
+  }
+  .act-table td {
+    padding:11px 14px;
+    font-size:12px;
+    border-bottom:1px solid rgba(0,0,0,0.03);
+    color:var(--text);
+  }
+  .act-table tr:hover td { background:rgba(0,0,0,0.01); }
+
+  .status-badge {
+    display:inline-flex; align-items:center; gap:4px;
+    padding:3px 10px; border-radius:10px;
+    font-size:10px; font-weight:700;
+  }
+  .status-done   { background:rgba(26,138,74,.12);  color:var(--green); }
+  .status-wip    { background:rgba(232,135,74,.12);  color:var(--gold); }
+  .status-notyet { background:rgba(0,119,182,.08);  color:var(--blue); }
+  .status-late   { background:rgba(192,57,43,.10);   color:var(--red); }
+
+  .mini-bar-wrap { display:flex; align-items:center; gap:8px; }
+  .mini-bar { flex:1; height:6px; background:rgba(0,0,0,0.06); border-radius:3px; overflow:hidden; }
+  .mini-bar-fill { height:100%; border-radius:3px; background:var(--blue); }
+  .mini-bar-fill.gold  { background:var(--gold); }
+  .mini-bar-fill.green { background:var(--green); }
+
+  /* ─── Bottom: Timeline ─── */
+  .timeline-section { margin-bottom:32px; }
+  .timeline {
+    display:grid;
+    grid-template-columns:repeat(10,1fr);
+    gap:8px;
+  }
+  .tl-card {
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:14px 12px;
+    text-align:center;
+    transition:.2s;
+    box-shadow: var(--shadow);
+  }
+  .tl-card:hover { transform:translateY(-2px); border-color:var(--blue); }
+  .tl-card.current { border-color:var(--blue); background:rgba(0,119,182,0.05); }
+  .tl-period {
+    font-size:10px; color:var(--muted); margin-bottom:6px;
+  }
+  .tl-pct {
+    font-family:'Cairo',sans-serif;
+    font-size:22px; font-weight:900;
+    color:var(--text);
+  }
+  .tl-bar-outer {
+    height:4px; background:rgba(0,0,0,0.06);
+    border-radius:2px; margin:8px 0 6px; overflow:hidden;
+  }
+  .tl-bar-inner { height:100%; border-radius:2px; }
+  .tl-label { font-size:10px; color:var(--muted); }
+
+  /* ─── Footer ─── */
+  footer {
+    text-align:center; padding:20px;
+    color:var(--muted); font-size:11px;
+    border-top:1px solid var(--border);
+  }
+
+  /* Responsive */
+  @media(max-width:1100px) {
+    .kpi-grid { grid-template-columns:repeat(3,1fr); }
+    .timeline  { grid-template-columns:repeat(5,1fr); }
+  }
+  @media(max-width:768px) {
+    main { padding:20px; }
+    header { padding:20px; flex-wrap:wrap; gap:16px; }
+    .summary-grid { grid-template-columns:repeat(2,1fr); }
+    .kpi-grid { grid-template-columns:repeat(2,1fr); }
+    .mid-grid { grid-template-columns:1fr; }
+    .timeline { grid-template-columns:repeat(3,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ SVG Gradient Defs (hidden) ═══ -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="gradBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0077b6"/>
+      <stop offset="100%" stop-color="#48CAE4"/>
+    </linearGradient>
+    <linearGradient id="gradGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E8874A"/>
+      <stop offset="100%" stop-color="#FFD166"/>
+    </linearGradient>
+    <linearGradient id="gradGreen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1a8a4a"/>
+      <stop offset="100%" stop-color="#06D6A0"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- ═══ Header ═══ -->
+<header>
+  <div class="header-brand">
+    <div class="brand-icon">🎯</div>
+    <div class="brand-text">
+      <h1>فريق بصمة</h1>
+      <p>المركز الجامعي للتطوير المهني — لوحة مؤشرات الأداء</p>
+    </div>
+  </div>
+  <div class="header-meta" id="periodBtns">
+    <button class="period-badge" onclick="loadPeriod(0)">نوف–ديس 2023</button>
+    <button class="period-badge" onclick="loadPeriod(1)">ق1 2024</button>
+    <button class="period-badge" onclick="loadPeriod(2)">ق2 2024</button>
+    <button class="period-badge" onclick="loadPeriod(3)">ق3 2024</button>
+    <button class="period-badge" onclick="loadPeriod(4)">ق4 2024</button>
+    <button class="period-badge" onclick="loadPeriod(5)">ق1 2025</button>
+    <button class="period-badge" onclick="loadPeriod(6)">ق2 2025</button>
+    <button class="period-badge" onclick="loadPeriod(7)">ق3 2025</button>
+    <button class="period-badge" onclick="loadPeriod(8)">ق4 2025</button>
+    <button class="period-badge active" onclick="loadPeriod(9)">ق1 2026</button>
+  </div>
+</header>
+
+<!-- ═══ Main ═══ -->
+<main>
+
+  <!-- Summary Cards -->
+  <div class="section-title">ملخص الأداء العام</div>
+  <div class="summary-grid" id="summaryGrid">
+    <!-- filled by JS -->
+  </div>
+
+  <!-- KPI Circles -->
+  <div class="kpi-section">
+    <div class="section-title">مؤشرات الأداء الرئيسية (KPIs)</div>
+    <div class="kpi-tabs" id="kpiTabs">
+      <button class="kpi-tab active" onclick="filterKpi('all',this)">الكل</button>
+      <button class="kpi-tab" onclick="filterKpi('train',this)">التدريب والتطوير</button>
+      <button class="kpi-tab" onclick="filterKpi('employ',this)">التوظيف</button>
+      <button class="kpi-tab" onclick="filterKpi('consult',this)">الاستشارات</button>
+      <button class="kpi-tab" onclick="filterKpi('partner',this)">الشراكات</button>
+      <button class="kpi-tab" onclick="filterKpi('digital',this)">التحول الرقمي</button>
+    </div>
+    <div class="kpi-grid" id="kpiGrid">
+      <!-- filled by JS -->
+    </div>
+  </div>
+
+  <!-- Finance + Risks -->
+  <div class="mid-grid">
+    <!-- Finance -->
+    <div class="panel">
+      <div class="panel-title">💰 المتابعة المالية</div>
+      <div id="financePanel"><!-- filled by JS --></div>
+    </div>
+    <!-- Risks -->
+    <div class="panel">
+      <div class="panel-title">⚠️ إدارة المخاطر</div>
+      <div id="risksPanel"><!-- filled by JS --></div>
+    </div>
+  </div>
+
+  <!-- Activities -->
+  <div class="table-section">
+    <div class="section-title">متابعة الأنشطة والبرامج</div>
+    <div class="panel" style="padding:0; overflow:hidden;">
+      <table class="act-table" id="activitiesTable"><!-- filled by JS --></table>
+    </div>
+  </div>
+
+  <!-- Timeline -->
+  <div class="timeline-section">
+    <div class="section-title">مسيرة الأداء عبر الأرباع</div>
+    <div class="timeline" id="timeline"><!-- filled by JS --></div>
+  </div>
+
+</main>
+
+<footer>فريق بصمة — المركز الجامعي للتطوير المهني &nbsp;|&nbsp; تقارير 2023–2026</footer>
+
+<script>
+// ═══════════════════════ DATA ═══════════════════════
+const periods = [
+  // Period 0: Nov–Dec 2023
+  {
+    label:"نوفمبر–ديسمبر 2023", overallPct:88,
+    summary:[
+      {icon:"🎓",val:"280",label:"إجمالي المستفيدين",color:"blue",trend:"+93%"},
+      {icon:"🏢",val:"18",label:"شركة في المعرض",color:"gold",trend:"120% من الهدف"},
+      {icon:"💬",val:"65",label:"جلسة استشارة",color:"green",trend:"+108%"},
+      {icon:"📋",val:"88%",label:"نسبة الإنجاز الكلي",color:"red",trend:"قياسي للفريق"},
+    ],
+    kpis:[
+      {name:"البرامج المنفذة",pct:83,actual:5,target:6,cat:"train",color:"blue"},
+      {name:"إجمالي المستفيدين",pct:93,actual:280,target:300,cat:"train",color:"green"},
+      {name:"رضا المتدربين",pct:103,actual:"82%",target:"80%",cat:"train",color:"gold"},
+      {name:"الوظائف المعلنة",pct:113,actual:45,target:40,cat:"employ",color:"green"},
+      {name:"المقابالت المنفذة",pct:88,actual:22,target:25,cat:"employ",color:"blue"},
+      {name:"شركات المعرض",pct:120,actual:18,target:15,cat:"employ",color:"gold"},
+      {name:"جلسات الاستشارة",pct:108,actual:65,target:60,cat:"consult",color:"blue"},
+      {name:"مراجعة السير",pct:106,actual:85,target:80,cat:"consult",color:"gold"},
+      {name:"شراكات جديدة",pct:67,actual:2,target:3,cat:"partner",color:"red"},
+      {name:"البرامج المشتركة",pct:50,actual:1,target:2,cat:"partner",color:"red"},
+      {name:"الخدمات الإلكترونية",pct:90,actual:"45%",target:"50%",cat:"digital",color:"blue"},
+      {name:"متابعو التواصل",pct:93,actual:"2800",target:"3000",cat:"digital",color:"gold"},
+    ],
+    finance:[
+      {name:"الرواتب والمكافآت",budget:45000,actual:45000,pct:100},
+      {name:"تكاليف البرامج",budget:20000,actual:18500,pct:92.5},
+      {name:"التجهيزات",budget:10000,actual:11000,pct:110},
+      {name:"تكاليف المعرض",budget:15000,actual:16500,pct:110},
+      {name:"التسويق",budget:8000,actual:7500,pct:93.7},
+    ],
+    risks:[
+      {level:"high",text:"ضغط العمل مع استعدادات المعرض",action:"توزيع المهام مبكراً"},
+      {level:"mid",text:"قلة الخبرة في تنظيم المعارض",action:"الاستعانة بخبراء خارجيين"},
+      {level:"low",text:"مشاكل لوجستية في الترتيبات",action:"تشكيل فريق متخصص للفعاليات"},
+    ],
+    activities:[
+      {name:"برامج تأسيسية",unit:"التدريب",status:"done",pct:90},
+      {name:"لقاءات توعوية",unit:"الاستشارات",status:"done",pct:95},
+      {name:"المعرض المهني الأول",unit:"التوظيف",status:"done",pct:100},
+      {name:"تطوير المنظومة الإلكترونية",unit:"التقنية",status:"done",pct:100},
+      {name:"تسويق المعرض",unit:"التسويق",status:"done",pct:90},
+    ],
+  },
+  // Period 1: Q1 2024
+  {
+    label:"الربع الأول 2024", overallPct:85,
+    summary:[
+      {icon:"🎓",val:"285",label:"إجمالي المستفيدين",color:"blue",trend:"+89%"},
+      {icon:"📝",val:"42",label:"وظيفة معلنة",color:"gold",trend:"120% من الهدف"},
+      {icon:"💬",val:"72",label:"جلسة استشارة",color:"green",trend:"+120%"},
+      {icon:"📋",val:"85%",label:"نسبة الإنجاز الكلي",color:"red",trend:"بداية قوية"},
+    ],
+    kpis:[
+      {name:"البرامج المنفذة",pct:83,actual:5,target:6,cat:"train",color:"blue"},
+      {name:"إجمالي المستفيدين",pct:89,actual:285,target:320,cat:"train",color:"green"},
+      {name:"رضا المتدربين",pct:104,actual:"83%",target:"80%",cat:"train",color:"gold"},
+      {name:"الوظائف المعلنة",pct:120,actual:42,target:35,cat:"employ",color:"green"},
+      {name:"المقابالت المنفذة",pct:80,actual:12,target:15,cat:"employ",color:"red"},
+      {name:"جلسات الاستشارة",pct:120,actual:72,target:60,cat:"consult",color:"gold"},
+      {name:"مراجعة السير",pct:119,actual:95,target:80,cat:"consult",color:"green"},
+      {name:"شراكات جديدة",pct:50,actual:1,target:2,cat:"partner",color:"red"},
+      {name:"البرامج المشتركة",pct:100,actual:1,target:1,cat:"partner",color:"green"},
+      {name:"الخدمات الإلكترونية",pct:93,actual:"51%",target:"55%",cat:"digital",color:"blue"},
+      {name:"متابعو التواصل",pct:101,actual:"3550",target:"3500",cat:"digital",color:"gold"},
+    ],
+    finance:[
+      {name:"الرواتب والمكافآت",budget:48000,actual:48000,pct:100},
+      {name:"تكاليف البرامج",budget:22000,actual:19500,pct:88.6},
+      {name:"تكاليف الفعاليات",budget:8000,actual:3000,pct:37.5},
+      {name:"التسويق والإعلان",budget:5000,actual:6000,pct:120},
+      {name:"الصيانة التقنية",budget:3000,actual:3000,pct:100},
+    ],
+    risks:[
+      {level:"mid",text:"انخفاض الإقبال على البرامج المدفوعة",action:"عروض ترويجية مبكرة"},
+      {level:"low",text:"صعوبة الوصول لجميع الكليات",action:"التركيز على الأكثر استجابة"},
+      {level:"mid",text:"زيادة الطلب على الاستشارات",action:"زيادة الجلسات وتدريب مستشارين"},
+    ],
+    activities:[
+      {name:"برامج تدريبية (مجانية/مدفوعة)",unit:"التدريب",status:"done",pct:85},
+      {name:"جلسات استشارة مهنية",unit:"الاستشارات",status:"done",pct:100},
+      {name:"اللقاءات التعريفية بالكليات",unit:"الاستشارات",status:"done",pct:90},
+      {name:"نشرات التوظيف الأسبوعية",unit:"التوظيف",status:"done",pct:100},
+      {name:"المعرض المهني السنوي",unit:"التوظيف",status:"wip",pct:30},
+      {name:"تطوير المنصات الإلكترونية",unit:"التقنية",status:"done",pct:100},
+    ],
+  },
+  // Period 2: Q2 2024
+  {
+    label:"الربع الثاني 2024", overallPct:94,
+    summary:[
+      {icon:"🎓",val:"420",label:"إجمالي المستفيدين",color:"blue",trend:"+111%"},
+      {icon:"🏢",val:"28",label:"شركة في المعرض",color:"gold",trend:"112% من الهدف"},
+      {icon:"💬",val:"65",label:"جلسة استشارة",color:"green",trend:"+93%"},
+      {icon:"📋",val:"94%",label:"نسبة الإنجاز الكلي",color:"red",trend:"أعلى نسبة 2024"},
+    ],
+    kpis:[
+      {name:"البرامج المنفذة",pct:114,actual:8,target:7,cat:"train",color:"gold"},
+      {name:"إجمالي المستفيدين",pct:111,actual:420,target:380,cat:"train",color:"green"},
+      {name:"رضا المتدربين",pct:108,actual:"86%",target:"80%",cat:"train",color:"gold"},
+      {name:"شركات المعرض",pct:112,actual:28,target:25,cat:"employ",color:"green"},
+      {name:"الوظائف المعلنة",pct:125,actual:75,target:60,cat:"employ",color:"gold"},
+      {name:"مقابالت المعرض",pct:119,actual:95,target:80,cat:"employ",color:"green"},
+      {name:"جلسات الاستشارة",pct:93,actual:65,target:70,cat:"consult",color:"blue"},
+      {name:"مراجعة السير",pct:98,actual:88,target:90,cat:"consult",color:"blue"},
+      {name:"شراكات جديدة",pct:150,actual:3,target:2,cat:"partner",color:"gold"},
+      {name:"البرامج المشتركة",pct:100,actual:2,target:2,cat:"partner",color:"green"},
+      {name:"الخدمات الإلكترونية",pct:107,actual:"64%",target:"60%",cat:"digital",color:"green"},
+      {name:"متابعو التواصل",pct:105,actual:"4200",target:"4000",cat:"digital",color:"gold"},
+    ],
+    finance:[
+      {name:"الرواتب والمكافآت",budget:50000,actual:50000,pct:100},
+      {name:"تكاليف البرامج التدريبية",budget:30000,actual:32500,pct:108.3},
+      {name:"تكاليف الفعاليات",budget:25000,actual:27000,pct:108},
+      {name:"التسويق والإعلان",budget:8000,actual:7500,pct:93.7},
+      {name:"الصيانة والتطوير",budget:5000,actual:4000,pct:80},
+    ],
+    risks:[
+      {level:"high",text:"ازدحام وضغط على الموارد خلال الفعاليات",action:"تعيين متطوعين وإعادة توزيع المهام"},
+      {level:"mid",text:"انسحاب مدرب في آخر لحظة",action:"وجود مدرب احتياطي من القائمة"},
+      {level:"low",text:"أعطال تقنية في أجهزة العرض",action:"وجود أجهزة احتياطية وفحص مسبق"},
+    ],
+    activities:[
+      {name:"برامج تدريبية",unit:"التدريب",status:"done",pct:100},
+      {name:"الملتقيات التدريبية الموسمية",unit:"التدريب",status:"done",pct:100},
+      {name:"المعرض المهني السنوي",unit:"التوظيف",status:"done",pct:100},
+      {name:"جلسات الاستشارة المهنية",unit:"الاستشارات",status:"done",pct:95},
+      {name:"تطوير المنصات الإلكترونية",unit:"التقنية",status:"wip",pct:80},
+      {name:"التدريبات الصيفية المتخصصة",unit:"التدريب",status:"wip",pct:70},
+    ],
+  },
+  // Period 3: Q3 2024
+  {
+    label:"الربع الثالث 2024", overallPct:86,
+    summary:[
+      {icon:"🎓",val:"180",label:"إجمالي المستفيدين",color:"blue",trend:"+82%"},
+      {icon:"📝",val:"47",label:"وظيفة معلنة",color:"gold",trend:"118% من الهدف"},
+      {icon:"💬",val:"54",label:"جلسة استشارة",color:"green",trend:"90%"},
+      {icon:"📋",val:"86%",label:"نسبة الإنجاز الكلي",color:"red",trend:"صيف هادئ"},
+    ],
+    kpis:[
+      {name:"البرامج المنفذة",pct:80,actual:4,target:5,cat:"train",color:"blue"},
+      {name:"إجمالي المستفيدين",pct:82,actual:180,target:220,cat:"train",color:"blue"},
+      {name:"رضا المتدربين",pct:101,actual:"81%",target:"80%",cat:"train",color:"green"},
+      {name:"الوظائف المعلنة",pct:118,actual:47,target:40,cat:"employ",color:"green"},
+      {name:"المقابالت المنفذة",pct:85,actual:17,target:20,cat:"employ",color:"blue"},
+      {name:"جلسات الاستشارة",pct:90,actual:54,target:60,cat:"consult",color:"blue"},
+      {name:"مراجعة السير",pct:96,actual:67,target:70,cat:"consult",color:"blue"},
+      {name:"شراكات جديدة",pct:50,actual:1,target:2,cat:"partner",color:"red"},
+      {name:"البرامج المشتركة",pct:100,actual:1,target:1,cat:"partner",color:"green"},
+      {name:"الخدمات الإلكترونية",pct:103,actual:"67%",target:"65%",cat:"digital",color:"green"},
+      {name:"متابعو التواصل",pct:102,actual:"4580",target:"4500",cat:"digital",color:"gold"},
+    ],
+    finance:[
+      {name:"الرواتب والمكافآت",budget:48000,actual:48000,pct:100},
+      {name:"تكاليف البرامج التدريبية",budget:18000,actual:15500,pct:86.1},
+      {name:"تكاليف الفعاليات",budget:5000,actual:4000,pct:80},
+      {name:"التسويق والإعلان",budget:4000,actual:3500,pct:87.5},
+      {name:"الصيانة التقني",budget:4000,actual:4000,pct:100},
+    ],
+    risks:[
+      {level:"mid",text:"انخفاض الإقبال على البرامج",action:"تحويلها لبرامج أونلاين مع ترويج مكثف"},
+      {level:"low",text:"صعوبة التواصل مع الكليات",action:"الاعتماد على القنوات الرسمية"},
+    ],
+    activities:[
+      {name:"برامج تدريبية",unit:"التدريب",status:"done",pct:100},
+      {name:"التدريبات الصيفية المتخصصة",unit:"التدريب",status:"done",pct:100},
+      {name:"جلسات الاستشارة المهنية",unit:"الاستشارات",status:"done",pct:95},
+      {name:"نشرات التوظيف الأسبوعية",unit:"التوظيف",status:"done",pct:100},
+      {name:"الشراكات الدولية والمحلية",unit:"الشراكات",status:"wip",pct:70},
+      {name:"تطوير المنصات الإلكترونية",unit:"التقنية",status:"done",pct:100},
+    ],
+  },
+  // Period 4: Q4 2024
+  {
+    label:"الربع الرابع 2024", overallPct:91,
+    summary:[
+      {icon:"🎓",val:"320",label:"إجمالي المستفيدين",color:"blue",trend:"+91%"},
+      {icon:"🤝",val:"3",label:"شراكة جديدة",color:"gold",trend:"100% من الهدف"},
+      {icon:"💬",val:"86",label:"جلسة استشارة",color:"green",trend:"+108%"},
+      {icon:"📋",val:"91%",label:"نسبة الإنجاز الكلي",color:"red",trend:"بداية عام جيدة"},
+    ],
+    kpis:[
+      {name:"البرامج المنفذة",pct:83,actual:5,target:6,cat:"train",color:"blue"},
+      {name:"إجمالي المستفيدين",pct:91,actual:320,target:350,cat:"train",color:"blue"},
+      {name:"رضا المتدربين",pct:105,actual:"84%",target:"80%",cat:"train",color:"gold"},
+      {name:"الوظائف المعلنة",pct:114,actual:57,target:50,cat:"employ",color:"green"},
+      {name:"المقابالت المنفذة",pct:88,actual:22,target:25,cat:"employ",color:"blue"},
+      {name:"جلسات الاستشارة",pct:108,actual:86,target:80,cat:"consult",color:"gold"},
+      {name:"مراجعة السير",pct:106,actual:106,target:100,cat:"consult",color:"green"},
+      {name:"شراكات جديدة",pct:100,actual:3,target:3,cat:"partner",color:"green"},
+      {name:"البرامج المشتركة",pct:100,actual:2,target:2,cat:"partner",color:"green"},
+      {name:"الخدمات الإلكترونية",pct:94,actual:"66%",target:"70%",cat:"digital",color:"blue"},
+      {name:"متابعو التواصل",pct:102,actual:"5100",target:"5000",cat:"digital",color:"gold"},
+    ],
+    finance:[
+      {name:"الرواتب والمكافآت",budget:50000,actual:50000,pct:100},
+      {name:"تكاليف البرامج",budget:25000,actual:26500,pct:106},
+      {name:"تكاليف الفعاليات",budget:10000,actual:9000,pct:90},
+      {name:"التسويق والإعلان",budget:6000,actual:6500,pct:108.3},
+      {name:"الصيانة والتطوير",budget:8000,actual:6500,pct:81.2},
+    ],
+    risks:[
+      {level:"mid",text:"تعطل تقني في إطلاق المنصة",action:"التعاقد مع مورد خارجي"},
+      {level:"low",text:"ضعف التنسيق مع بعض الكليات",action:"تكثيف الزيارات الميدانية"},
+    ],
+    activities:[
+      {name:"برامج تدريبية",unit:"التدريب",status:"done",pct:100},
+      {name:"جلسات الاستشارة المهنية",unit:"الاستشارات",status:"done",pct:100},
+      {name:"اللقاءات التعريفية بالكليات",unit:"الاستشارات",status:"done",pct:100},
+      {name:"الشراكات الدولية والمحلية",unit:"الشراكات",status:"done",pct:100},
+      {name:"المعرض المهني السنوي",unit:"التوظيف",status:"wip",pct:25},
+      {name:"تطوير المنصات الإلكترونية",unit:"التقنية",status:"late",pct:65},
+    ],
+  },
+  // Period 5: Q1 2025
+  {
+    label:"الربع الأول 2025", overallPct:93,
+    summary:[
+      {icon:"🎓",val:"420",label:"إجمالي المستفيدين",color:"blue",trend:"+93%"},
+      {icon:"🌍",val:"3",label:"شراكة دولية",color:"gold",trend:"100% من الهدف"},
+      {icon:"💬",val:"116",label:"جلسة استشارة",color:"green",trend:"+105%"},
+      {icon:"📋",val:"93%",label:"نسبة الإنجاز الكلي",color:"red",trend:"قفزة نوعية"},
+    ],
+    kpis:[
+      {name:"البرامج المنفذة",pct:89,actual:8,target:9,cat:"train",color:"blue"},
+      {name:"إجمالي المستفيدين",pct:93,actual:420,target:450,cat:"train",color:"blue"},
+      {name:"رضا المتدربين",pct:104,actual:"88%",target:"85%",cat:"train",color:"gold"},
+      {name:"الوظائف المعلنة",pct:120,actual:84,target:70,cat:"employ",color:"green"},
+      {name:"المقابالت المنفذة",pct:109,actual:38,target:35,cat:"employ",color:"gold"},
+      {name:"جلسات الاستشارة",pct:105,actual:116,target:110,cat:"consult",color:"gold"},
+      {name:"مراجعة السير",pct:96,actual:125,target:130,cat:"consult",color:"blue"},
+      {name:"شراكات جديدة",pct:100,actual:3,target:3,cat:"partner",color:"green"},
+      {name:"البرامج المشتركة",pct:100,actual:3,target:3,cat:"partner",color:"green"},
+      {name:"الخدمات الإلكترونية",pct:97,actual:"73%",target:"75%",cat:"digital",color:"blue"},
+      {name:"متابعو التواصل",pct:102,actual:"5900",target:"5800",cat:"digital",color:"gold"},
+    ],
+    finance:[
+      {name:"الرواتب والمكافآت",budget:65000,actual:65000,pct:100},
+      {name:"تكاليف البرامج التدريبية",budget:40000,actual:42500,pct:106.3},
+      {name:"تكاليف الفعاليات",budget:18000,actual:17100,pct:95},
+      {name:"التسويق والإعلان",budget:10000,actual:11000,pct:110},
+      {name:"الصيانة والتطوير",budget:12000,actual:11000,pct:91.7},
+    ],
+    risks:[
+      {level:"mid",text:"تعقيد البرامج الدولية",action:"إشراف مباشر من الإدارة"},
+      {level:"low",text:"تغير متطلبات السوق",action:"مراجعة دورية للمحتوى"},
+      {level:"low",text:"منافسة المراكز الخاصة",action:"التركيز على الجودة والاعتماد"},
+    ],
+    activities:[
+      {name:"برامج تدريبية متقدمة",unit:"التدريب",status:"done",pct:89},
+      {name:"تدريبات القيادة",unit:"التدريب",status:"done",pct:100},
+      {name:"جلسات الاستشارة المتخصصة",unit:"الاستشارات",status:"done",pct:100},
+      {name:"شراكات مع جامعات دولية",unit:"الشراكات",status:"done",pct:100},
+      {name:"المعرض المهني الدولي",unit:"التوظيف",status:"wip",pct:45},
+      {name:"منصة التعلم الذكية",unit:"التقنية",status:"wip",pct:75},
+    ],
+  },
+  // Period 6: Q2 2025
+  {
+    label:"الربع الثاني 2025", overallPct:96,
+    summary:[
+      {icon:"🎓",val:"530",label:"إجمالي المستفيدين",color:"blue",trend:"+106%"},
+      {icon:"🏢",val:"38",label:"شركة متعددة الجنسيات",color:"gold",trend:"95% من الهدف"},
+      {icon:"💬",val:"127",label:"جلسة استشارة",color:"green",trend:"98%"},
+      {icon:"📋",val:"96%",label:"نسبة الإنجاز الكلي",color:"red",trend:"الأعلى تاريخياً"},
+    ],
+    kpis:[
+      {name:"البرامج المنفذة",pct:110,actual:11,target:10,cat:"train",color:"gold"},
+      {name:"إجمالي المستفيدين",pct:106,actual:530,target:500,cat:"train",color:"green"},
+      {name:"رضا المتدربين",pct:104,actual:"88%",target:"85%",cat:"train",color:"gold"},
+      {name:"شركات المعرض",pct:95,actual:38,target:40,cat:"employ",color:"blue"},
+      {name:"الوظائف المعلنة",pct:103,actual:93,target:90,cat:"employ",color:"green"},
+      {name:"المقابالت المنفذة",pct:97,actual:146,target:150,cat:"employ",color:"blue"},
+      {name:"جلسات الاستشارة",pct:98,actual:127,target:130,cat:"consult",color:"blue"},
+      {name:"مراجعة السير",pct:98,actual:147,target:150,cat:"consult",color:"blue"},
+      {name:"شراكات جديدة",pct:100,actual:3,target:3,cat:"partner",color:"green"},
+      {name:"البرامج المشتركة",pct:100,actual:3,target:3,cat:"partner",color:"green"},
+      {name:"الخدمات الإلكترونية",pct:98,actual:"78%",target:"80%",cat:"digital",color:"blue"},
+      {name:"متابعو التواصل",pct:99,actual:"6450",target:"6500",cat:"digital",color:"blue"},
+    ],
+    finance:[
+      {name:"الرواتب والمكافآت",budget:70000,actual:70000,pct:100},
+      {name:"تكاليف البرامج التدريبية",budget:55000,actual:56100,pct:102},
+      {name:"تكاليف الفعاليات",budget:30000,actual:29000,pct:96.7},
+      {name:"التسويق والإعلان",budget:12000,actual:12500,pct:104.2},
+      {name:"الصيانة والتطوير",budget:15000,actual:14500,pct:96.7},
+    ],
+    risks:[
+      {level:"mid",text:"تعقيد الترتيبات اللوجستية الدولية",action:"التعاقد مع شركات متخصصة"},
+      {level:"low",text:"متطلبات التأشيرات لبرامج التبادل",action:"التنسيق المباشر مع السفارات"},
+    ],
+    activities:[
+      {name:"المعرض المهني الدولي",unit:"التوظيف",status:"done",pct:100},
+      {name:"الملتقى التدريبي المتقدم",unit:"التدريب",status:"done",pct:95},
+      {name:"برامج القيادة المتقدمة",unit:"التدريب",status:"done",pct:100},
+      {name:"استشارات التوظيف الدولي",unit:"الاستشارات",status:"done",pct:98},
+      {name:"منصة التعلم الذكية",unit:"التقنية",status:"done",pct:100},
+      {name:"برامج التبادل الطلابي",unit:"الشراكات",status:"wip",pct:80},
+    ],
+  },
+  // Period 7: Q3 2025
+  {
+    label:"الربع الثالث 2025", overallPct:88,
+    summary:[
+      {icon:"🎓",val:"210",label:"إجمالي المستفيدين",color:"blue",trend:"+84%"},
+      {icon:"📝",val:"65",label:"وظيفة معلنة",color:"gold",trend:"108% من الهدف"},
+      {icon:"💬",val:"95",label:"جلسة استشارة",color:"green",trend:"95%"},
+      {icon:"📋",val:"88%",label:"نسبة الإنجاز الكلي",color:"red",trend:"تحول رقمي"},
+    ],
+    kpis:[
+      {name:"البرامج المنفذة",pct:83,actual:5,target:6,cat:"train",color:"blue"},
+      {name:"إجمالي المستفيدين",pct:84,actual:210,target:250,cat:"train",color:"blue"},
+      {name:"رضا المتدربين",pct:101,actual:"86%",target:"85%",cat:"train",color:"green"},
+      {name:"الوظائف المعلنة",pct:108,actual:65,target:60,cat:"employ",color:"green"},
+      {name:"المقابالت المنفذة",pct:80,actual:24,target:30,cat:"employ",color:"red"},
+      {name:"جلسات الاستشارة",pct:95,actual:95,target:100,cat:"consult",color:"blue"},
+      {name:"مراجعة السير",pct:95,actual:114,target:120,cat:"consult",color:"blue"},
+      {name:"شراكات جديدة",pct:50,actual:1,target:2,cat:"partner",color:"red"},
+      {name:"البرامج المشتركة",pct:100,actual:2,target:2,cat:"partner",color:"green"},
+      {name:"الخدمات الإلكترونية",pct:102,actual:"82%",target:"80%",cat:"digital",color:"green"},
+      {name:"متابعو التواصل",pct:101,actual:"6850",target:"6800",cat:"digital",color:"gold"},
+    ],
+    finance:[
+      {name:"الرواتب والمكافآت",budget:70000,actual:70000,pct:100},
+      {name:"تكاليف البرامج التدريبية",budget:20000,actual:16000,pct:80},
+      {name:"تكاليف الفعاليات",budget:5000,actual:3500,pct:70},
+      {name:"التسويق والإعلان",budget:8000,actual:7500,pct:93.7},
+      {name:"الصيانة والتطوير",budget:10000,actual:11000,pct:110},
+    ],
+    risks:[
+      {level:"mid",text:"ضعف الإقبال والالتزام بالبرامج الصيفية",action:"ربط الحضور بشهادات معتمدة"},
+      {level:"low",text:"صعوبة التنسيق المؤسسي في الصيف",action:"الاعتماد على القنوات الإلكترونية"},
+    ],
+    activities:[
+      {name:"برامج التدريب الافتراضي الصيفي",unit:"التدريب",status:"done",pct:100},
+      {name:"جلسات الاستشارة السحابية",unit:"الاستشارات",status:"done",pct:95},
+      {name:"التجهيز للقاءات الكليات",unit:"الاستشارات",status:"wip",pct:60},
+      {name:"تطوير منصات الخدمة الذاتية",unit:"التقنية",status:"done",pct:100},
+      {name:"نشرات التوظيف الصيفية",unit:"التوظيف",status:"done",pct:100},
+    ],
+  },
+  // Period 8: Q4 2025
+  {
+    label:"الربع الرابع 2025", overallPct:92,
+    summary:[
+      {icon:"🎓",val:"440",label:"إجمالي المستفيدين",color:"blue",trend:"+96%"},
+      {icon:"🤝",val:"3",label:"شراكة استراتيجية",color:"gold",trend:"100% من الهدف"},
+      {icon:"💬",val:"120",label:"جلسة استشارة",color:"green",trend:"100%"},
+      {icon:"📋",val:"92%",label:"نسبة الإنجاز الكلي",color:"red",trend:"عام ناجح"},
+    ],
+    kpis:[
+      {name:"البرامج المنفذة",pct:89,actual:8,target:9,cat:"train",color:"blue"},
+      {name:"إجمالي المستفيدين",pct:96,actual:440,target:460,cat:"train",color:"green"},
+      {name:"رضا المتدربين",pct:102,actual:"87%",target:"85%",cat:"train",color:"gold"},
+      {name:"الوظائف المعلنة",pct:106,actual:90,target:85,cat:"employ",color:"green"},
+      {name:"المقابالت المنفذة",pct:88,actual:35,target:40,cat:"employ",color:"blue"},
+      {name:"جلسات الاستشارة",pct:100,actual:120,target:120,cat:"consult",color:"green"},
+      {name:"مراجعة السير",pct:96,actual:135,target:140,cat:"consult",color:"blue"},
+      {name:"شراكات جديدة",pct:100,actual:3,target:3,cat:"partner",color:"green"},
+      {name:"البرامج المشتركة",pct:100,actual:3,target:3,cat:"partner",color:"green"},
+      {name:"الخدمات الإلكترونية",pct:94,actual:"80%",target:"85%",cat:"digital",color:"blue"},
+      {name:"متابعو التواصل",pct:101,actual:"7100",target:"7000",cat:"digital",color:"gold"},
+    ],
+    finance:[
+      {name:"الرواتب والمكافآت",budget:72000,actual:72000,pct:100},
+      {name:"تكاليف البرامج التدريبية",budget:45000,actual:46500,pct:103.3},
+      {name:"تكاليف الفعاليات",budget:15000,actual:14000,pct:93.3},
+      {name:"التسويق والإعلان",budget:10000,actual:11500,pct:115},
+      {name:"الصيانة والتطوير",budget:15000,actual:14500,pct:96.7},
+    ],
+    risks:[
+      {level:"high",text:"الضغط اللوجستي الميداني في الكليات",action:"توزيع المهام على المتطوعين"},
+      {level:"low",text:"تعقيدات تقنية في البوابة الموحدة",action:"تكثيف ساعات العمل البرمجية"},
+    ],
+    activities:[
+      {name:"لقاءات التعريف الميداني بالكليات",unit:"الاستشارات",status:"done",pct:100},
+      {name:"برامج التدريب التخصصي",unit:"التدريب",status:"done",pct:100},
+      {name:"نشرات فرص العمل الأسبوعية",unit:"التوظيف",status:"done",pct:100},
+      {name:"تطوير البوابة الموحدة",unit:"التقنية",status:"wip",pct:90},
+      {name:"الشراكات الدولية والمحلية",unit:"الشراكات",status:"done",pct:100},
+    ],
+  },
+  // Period 9: Q1 2026
+  {
+    label:"الربع الأول 2026", overallPct:91,
+    summary:[
+      {icon:"🎓",val:"460",label:"إجمالي المستفيدين",color:"blue",trend:"+96%"},
+      {icon:"🌍",val:"3",label:"شراكة استراتيجية دولية",color:"gold",trend:"100% من الهدف"},
+      {icon:"💬",val:"128",label:"جلسة استشارة متخصصة",color:"green",trend:"+107%"},
+      {icon:"📋",val:"91%",label:"نسبة الإنجاز الكلي",color:"red",trend:"نمو مستمر"},
+    ],
+    kpis:[
+      {name:"البرامج المنفذة",pct:90,actual:9,target:10,cat:"train",color:"blue"},
+      {name:"إجمالي المستفيدين",pct:96,actual:460,target:480,cat:"train",color:"blue"},
+      {name:"رضا المتدربين",pct:102,actual:"89%",target:"87%",cat:"train",color:"gold"},
+      {name:"الوظائف المعلنة",pct:114,actual:91,target:80,cat:"employ",color:"green"},
+      {name:"المقابالت المنفذة",pct:110,actual:44,target:40,cat:"employ",color:"gold"},
+      {name:"جلسات الاستشارة",pct:107,actual:128,target:120,cat:"consult",color:"gold"},
+      {name:"مراجعة السير",pct:96,actual:135,target:140,cat:"consult",color:"blue"},
+      {name:"شراكات جديدة",pct:100,actual:3,target:3,cat:"partner",color:"green"},
+      {name:"البرامج المشتركة",pct:100,actual:3,target:3,cat:"partner",color:"green"},
+      {name:"الخدمات الإلكترونية",pct:98,actual:"80%",target:"82%",cat:"digital",color:"blue"},
+      {name:"متابعو التواصل",pct:102,actual:"7350",target:"7200",cat:"digital",color:"gold"},
+    ],
+    finance:[
+      {name:"الرواتب والمكافآت",budget:72000,actual:72000,pct:100},
+      {name:"تكاليف البرامج التدريبية",budget:45000,actual:47000,pct:104.4},
+      {name:"تكاليف الفعاليات",budget:20000,actual:18500,pct:92.5},
+      {name:"التسويق والإعلان",budget:12000,actual:12800,pct:106.7},
+      {name:"الصيانة والتطوير",budget:15000,actual:14200,pct:94.7},
+    ],
+    risks:[
+      {level:"mid",text:"تعقيد البرامج الدولية",action:"إشراف مباشر وتعيين منسقين متخصصين"},
+      {level:"low",text:"تغير متطلبات سوق العمل",action:"مراجعة دورية للمحتوى التدريبي"},
+      {level:"mid",text:"تأخر الإجراءات الرسمية مع الشركاء",action:"تفعيل قنوات تواصل مباشرة"},
+    ],
+    activities:[
+      {name:"برامج تدريبية متقدمة",unit:"التدريب",status:"done",pct:90},
+      {name:"تدريبات مهارات المستقبل",unit:"التدريب",status:"done",pct:100},
+      {name:"جلسات الاستشارة المتخصصة",unit:"الاستشارات",status:"done",pct:100},
+      {name:"شراكات مع جامعات دولية",unit:"الشراكات",status:"done",pct:100},
+      {name:"المعرض المهني الدولي",unit:"التوظيف",status:"wip",pct:40},
+      {name:"برامج التبادل الطلابي",unit:"الشراكات",status:"wip",pct:70},
+    ],
+  },
+];
+
+// Timeline summary data
+const timelineData = [
+  {label:"نوف–ديس 23",pct:88,color:"#E8874A"},
+  {label:"ق1 2024",pct:85,color:"#0077b6"},
+  {label:"ق2 2024",pct:94,color:"#1a8a4a"},
+  {label:"ق3 2024",pct:86,color:"#0077b6"},
+  {label:"ق4 2024",pct:91,color:"#0077b6"},
+  {label:"ق1 2025",pct:93,color:"#E8874A"},
+  {label:"ق2 2025",pct:96,color:"#1a8a4a"},
+  {label:"ق3 2025",pct:88,color:"#0077b6"},
+  {label:"ق4 2025",pct:92,color:"#E8874A"},
+  {label:"ق1 2026",pct:91,color:"#0077b6"},
+];
+
+let currentPeriod = 9;
+let currentFilter = 'all';
+
+// ═══════════════════════ RENDER ═══════════════════════
+function loadPeriod(idx) {
+  currentPeriod = idx;
+  const btns = document.querySelectorAll('.period-badge');
+  btns.forEach((b,i) => b.classList.toggle('active', i===idx));
+  renderAll();
+}
+
+function filterKpi(cat, el) {
+  currentFilter = cat;
+  document.querySelectorAll('.kpi-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  renderKpis();
+}
+
+function renderAll() {
+  renderSummary();
+  renderKpis();
+  renderFinance();
+  renderRisks();
+  renderActivities();
+  renderTimeline();
+}
+
+function renderSummary() {
+  const d = periods[currentPeriod];
+  const g = document.getElementById('summaryGrid');
+  g.innerHTML = d.summary.map(s=>`
+    <div class="sum-card ${s.color}">
+      <div class="sum-icon">${s.icon}</div>
+      <div class="sum-value">${s.val}</div>
+      <div class="sum-label">${s.label}</div>
+      <div class="sum-trend trend-up">
+        <span>↑</span><span>${s.trend}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderKpis() {
+  const d = periods[currentPeriod];
+  const g = document.getElementById('kpiGrid');
+  const filtered = currentFilter==='all' ? d.kpis : d.kpis.filter(k=>k.cat===currentFilter);
+  g.innerHTML = filtered.map((k,i)=>{
+    const pct = Math.min(k.pct, 120);
+    const dash = 220;
+    const offset = dash - (dash * pct / 120);
+    const pctDisplay = k.pct > 120 ? k.pct+'%' : k.pct+'%';
+    const textColor = k.pct>=100 ? 'var(--green)' : k.pct>=80 ? 'var(--blue)' : 'var(--red)';
+    return `
+    <div class="kpi-card" data-idx="${i}" data-pct="${pct}" data-offset="${offset}" data-color="${k.color}">
+      <div class="ring-wrap">
+        <svg viewBox="0 0 90 90">
+          <circle class="ring-bg" cx="45" cy="45" r="35"/>
+          <circle class="ring-fill ${k.color}" cx="45" cy="45" r="35"
+            style="stroke-dashoffset:${dash}" id="ring_${i}_${currentPeriod}"/>
+        </svg>
+        <div class="ring-center">
+          <div class="ring-pct" style="color:${textColor}">${pctDisplay}</div>
+          <div class="ring-sub">انجاز</div>
+        </div>
+      </div>
+      <div class="kpi-name">${k.name}</div>
+      <div class="kpi-nums">
+        <span class="kpi-actual">${k.actual}</span>
+        <span class="kpi-target">/${k.target}</span>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Animate rings
+  requestAnimationFrame(()=>{
+    filtered.forEach((_,i)=>{
+      const el = document.getElementById(`ring_${i}_${currentPeriod}`);
+      if(el){
+        const pct = Math.min(filtered[i].pct, 120);
+        const offset = 220 - (220 * pct / 120);
+        setTimeout(()=>{ el.style.strokeDashoffset = offset; }, 80 + i*60);
+      }
+    });
+  });
+}
+
+function renderFinance() {
+  const d = periods[currentPeriod];
+  const p = document.getElementById('financePanel');
+  p.innerHTML = d.finance.map(f=>{
+    const dev = f.pct - 100;
+    const cls = dev > 2 ? 'over' : dev < -2 ? 'under' : 'even';
+    const label = dev > 2 ? `+${dev.toFixed(1)}% (تجاوز)` : dev < -2 ? `${dev.toFixed(1)}% (وفر)` : 'متوازن';
+    const barW = Math.min(f.pct, 120);
+    return `
+    <div class="finance-row">
+      <div class="fin-header">
+        <span class="fin-name">${f.name}</span>
+        <span class="fin-vals">${f.actual.toLocaleString()} / ${f.budget.toLocaleString()}</span>
+      </div>
+      <div class="fin-bar-bg">
+        <div class="fin-bar-fill ${cls}" style="width:0" data-w="${barW}%"></div>
+      </div>
+      <div class="fin-deviation ${cls}">${label}</div>
+    </div>`;
+  }).join('');
+
+  requestAnimationFrame(()=>{
+    document.querySelectorAll('.fin-bar-fill').forEach(el=>{
+      setTimeout(()=>{ el.style.width = el.dataset.w; }, 100);
+    });
+  });
+}
+
+function renderRisks() {
+  const d = periods[currentPeriod];
+  const p = document.getElementById('risksPanel');
+  const labels = {high:'مرتفع',mid:'متوسط',low:'منخفض'};
+  p.innerHTML = d.risks.map(r=>`
+    <div class="risk-item">
+      <span class="risk-level risk-${r.level}">${labels[r.level]}</span>
+      <div>
+        <div class="risk-text">${r.text}</div>
+        <div class="risk-action">🔧 ${r.action}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderActivities() {
+  const d = periods[currentPeriod];
+  const t = document.getElementById('activitiesTable');
+  const statusMap = {
+    done:{cls:'status-done',label:'✓ منجز'},
+    wip:{cls:'status-wip',label:'◑ جاري'},
+    notyet:{cls:'status-notyet',label:'○ لم يبدأ'},
+    late:{cls:'status-late',label:'✗ متأخر'},
+  };
+  const barColor = {done:'green',wip:'gold',notyet:'',late:''};
+  t.innerHTML = `
+    <thead>
+      <tr>
+        <th>البرنامج / النشاط</th>
+        <th>الوحدة المسؤولة</th>
+        <th>الحالة</th>
+        <th>نسبة الإنجاز</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${d.activities.map(a=>{
+        const s = statusMap[a.status] || statusMap.notyet;
+        const bc = barColor[a.status] || '';
+        return `
+        <tr>
+          <td>${a.name}</td>
+          <td>${a.unit}</td>
+          <td><span class="status-badge ${s.cls}">${s.label}</span></td>
+          <td>
+            <div class="mini-bar-wrap">
+              <div class="mini-bar">
+                <div class="mini-bar-fill ${bc}" style="width:${a.pct}%"></div>
+              </div>
+              <span style="font-weight:700;color:var(--text);min-width:30px">${a.pct}%</span>
+            </div>
+          </td>
+        </tr>`;
+      }).join('')}
+    </tbody>`;
+}
+
+function renderTimeline() {
+  const g = document.getElementById('timeline');
+  g.innerHTML = timelineData.map((t,i)=>`
+    <div class="tl-card ${i===currentPeriod?'current':''}">
+      <div class="tl-period">${t.label}</div>
+      <div class="tl-pct" style="color:${t.color}">${t.pct}%</div>
+      <div class="tl-bar-outer">
+        <div class="tl-bar-inner" style="width:${t.pct}%;background:${t.color}"></div>
+      </div>
+      <div class="tl-label">إنجاز كلي</div>
+    </div>
+  `).join('');
+}
+
+// Init
+renderAll();
+</script>
+</body>
+</html>
